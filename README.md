@@ -1,81 +1,10 @@
-# Week 1 – Financial Research Agent
-
-A small tool-calling financial research agent that compares TCS and Infosys
-using Yahoo Finance data and a Groq-hosted LLM.
-
-## Requirements
-
-- Python 3.10+
-- A Groq API key (check the Groq console for current free-tier availability)
-- Internet connection
-
-## Setup
-
-### Windows (PowerShell)
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-### macOS / Linux
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-```
-
-Open `.env` and replace the placeholder with your Groq API key.
-Never commit `.env` or share your API key.
-
-## Run
-
-From the repository root:
-
-```bash
-python -m week1.agent
-```
-
-Then ask:
-
-```text
-Is TCS more profitable than Infosys right now?
-```
-
-You can also pass the question directly:
-
-```bash
-python -m week1.agent "Is TCS more profitable than Infosys right now?"
-```
-
-The terminal prints `[tool called]` lines when tools execute. For the
-comparison, the agent should call `get_price` and `get_ratios` for both
-`TCS.NS` and `INFY.NS`.
-
-## Financial interpretation
-
-The verdict is based on profit margin, which measures profit as a
-percentage of revenue. A higher margin means greater profitability per
-unit of revenue; it does not necessarily mean higher total net profit.
-Yahoo Finance values may be delayed or missing.
-
-## Files
-
-- `week1/tools.py`: Yahoo Finance tools.
-- `week1/agent.py`: Groq tool-calling agent.
-- `week1/notes.md`: experiment notes; complete the final observation
-  section after running the program.
-
-## GitHub submission
-
-```bash
-git add .
-git commit -m "Complete Week 1 financial research agent"
-git push
-```
-
-Make sure `.env` is not staged or committed.
+1. The LLM successfully understood the task of comparing TCS and Infosys based on financial performance.
+2. It identified profit margin as the primary metric for comparing profitability.
+3. It used financial tools to retrieve stock prices and important financial ratios.
+4. The agent was designed to retrieve data for both TCS and Infosys before generating its verdict.
+5. TCS generally maintains a strong profit margin because of its operational efficiency and business scale.
+6. Infosys also demonstrates strong profitability and remains a close competitor to TCS.
+7. The LLM correctly understood that a higher profit margin indicates better profitability relative to revenue.
+8. However, the LLM can make incorrect assumptions if financial data is missing, outdated, or unavailable.
+9. It may also confuse profit margin with total net profit or stock price performance.
+10. Overall, this project helped me understand how LLMs can use external tools to make more data-driven financial comparisons.
