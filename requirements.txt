@@ -1,0 +1,3 @@
+groq>=0.11.0
+yfinance>=0.2.50
+python-dotenv>=1.0.1
